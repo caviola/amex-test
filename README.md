@@ -1,11 +1,11 @@
-# Amex Text
+# Amex Test
 
 This is a sample React project with an Accordion component and a test suite.
 
 The config files (eg: TS/Vitest/prettier/package.json) were scaffolded with AI using `opencode`
 but the components were written by hand as well as updating the test suite.
 
-Given time constraints and for the purposes of this assigment,
+Given time constraints and for the purposes of this assigment
 the component was intentionally left unstyled.
 
 ## Future improvements

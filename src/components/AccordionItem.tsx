@@ -1,30 +1,32 @@
+export interface AccordionItemProps {
+  id: string
+  title: string
+  onToggle?: () => void
+  isExpanded?: boolean
+  children?: React.ReactNode
+}
+
 export default function AccordionItem({
   id,
   title,
   onToggle,
   children,
   isExpanded = false,
-}) {
+}: AccordionItemProps) {
   return (
     <div>
       <div>
-        <span id={`${id}-header`}>{title}</span>&nbsp;
         <button
           aria-expanded={isExpanded}
           aria-controls={`${id}-content`}
           onClick={onToggle}
         >
-          {isExpanded ? 'Collapse' : 'Expand'}
+          <span id={`${id}-header`}>{title}</span>
         </button>
       </div>
-
-      <section
-        id={`${id}-content`}
-        role="region"
-        aria-labelledby={`${id}-header`}
-      >
+      <div id={`${id}-content`} role="region" aria-labelledby={`${id}-header`}>
         {isExpanded && children}
-      </section>
+      </div>
     </div>
   )
 }

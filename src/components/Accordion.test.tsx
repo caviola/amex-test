@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
-import Accordion from './Accordion'
-import AccordionItem from '../AccordionItem/AccordionItem'
+import Accordion, { type AccordionProps } from './Accordion'
+import AccordionItem from './AccordionItem'
 
 function renderWithUser(ui: React.ReactElement) {
   return {
@@ -11,7 +11,7 @@ function renderWithUser(ui: React.ReactElement) {
   }
 }
 
-function TestAccordionWithPanels(props) {
+function TestAccordionWithPanels(props: AccordionProps) {
   return (
     <Accordion {...props}>
       <AccordionItem id="item-1" title="Item 1">

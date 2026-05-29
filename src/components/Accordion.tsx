@@ -1,12 +1,21 @@
 import React from 'react'
+import { type AccordionItemProps } from './AccordionItem'
 
-const Accordion = ({ children, shouldAllowMultipleExpanded = true }) => {
+export interface AccordionProps {
+  children?: React.ReactNode
+  shouldAllowMultipleExpanded?: boolean
+}
+
+const Accordion = ({
+  children,
+  shouldAllowMultipleExpanded = true,
+}: AccordionProps) => {
   // A simple boolean array to track the collapse/expand state of each panel.
   const [expandedState, setExpandedState] = React.useState(
-    Array(children.length).fill(false),
+    Array(React.Children.count(children)).fill(false),
   )
 
-  const handleToggle = (index) => {
+  const handleToggle = (index: number) => {
     if (shouldAllowMultipleExpanded) {
       // Toggle the clicked panel without affecting others.
       setExpandedState((prevState) =>
@@ -26,7 +35,7 @@ const Accordion = ({ children, shouldAllowMultipleExpanded = true }) => {
     <div>
       <h2>Accordion</h2>
       {React.Children.map(children, (child, index) => {
-        if (React.isValidElement(child)) {
+        if (React.isValidElement<AccordionItemProps>(child)) {
           return React.cloneElement(child, {
             isExpanded: expandedState[index],
             onToggle: () => handleToggle(index),
